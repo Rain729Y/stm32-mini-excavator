@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f4ef">
+  <title>挖掘机遥控台</title>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script src="control.js?v=4" defer></script>
+</head>
+<body>
+  <main class="shell" aria-label="挖掘机遥控台">
+    <header class="masthead">
+      <div class="identity">
+        <div class="brand-icon" aria-hidden="true"><span></span></div>
+        <div><h1>挖掘机遥控台</h1><p>STM32F103 <span>·</span> USB 串口控制</p></div>
+      </div>
+      <div class="connection">
+        <span class="connection-state" id="connection-state" data-state="idle"><i></i><span>未连接</span></span>
+        <button class="secondary" id="preview" type="button">离线预览</button>
+        <button class="primary" id="connect" type="button">连接串口</button>
+      </div>
+    </header>
+
+    <div class="control-bar">
+      <label for="speed">统一速度<span><output id="speed-value" for="speed">40</output> / 100</span></label>
+      <input type="range" id="speed" min="5" max="100" value="40" aria-label="统一速度上限">
+      <p id="notice" role="status">连接 USB 转串口，或先用离线预览试操作。</p>
+      <button id="stop" type="button" class="stop" title="也可按 Esc 停止"><span aria-hidden="true">■</span> 全部停止 <kbd>Esc</kbd></button>
+    </div>
+
+    <section class="auto-bar" aria-label="自动作业">
+      <button class="auto-button" id="auto-start" type="button" disabled><span aria-hidden="true">▶</span> 自动作业</button>
+      <p id="auto-status" data-state="idle" role="status">准备 3 秒后开始，卸沙后可手动回位</p>
+    </section>
+
+    <div class="panels">
+      <section class="panel" aria-labelledby="drive-title">
+        <header class="panel-heading"><h2 id="drive-title">履带行走</h2><span id="drive-state" class="motion">静止</span></header>
+        <div class="drive-controls">
+          <div class="stick-block">
+            <div class="stick-surround">
+              <span class="north">前进</span><span class="west">左</span><span class="east">右</span><span class="south">后退</span>
+              <div id="drive-stick" class="joystick" aria-label="履带摇杆" role="img"><span class="stick-knob"></span></div>
+            </div>
+            <p>斜推差速转向，横推原地转向</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="arm-title">
+        <header class="panel-heading"><h2 id="arm-title">上车与机械臂</h2><span id="arm-state" class="motion">静止</span></header>
+        <div class="arm-controls">
+            <div class="arm-buttons">
+              <button data-move="lift" disabled><span aria-hidden="true">↑</span>整体抬臂</button>
+              <button data-move="lower" disabled><span aria-hidden="true">↓</span>整体落臂</button>
+              <button data-move="swingLeft" disabled><span aria-hidden="true">↶</span>向左回转</button>
+              <button data-move="swingRight" disabled><span aria-hidden="true">↷</span>向右回转</button>
+              <button data-move="boomUp" disabled><span aria-hidden="true">↑</span>大臂抬起</button>
+              <button data-move="boomDown" disabled><span aria-hidden="true">↓</span>大臂放下</button>
+              <button data-move="stickUp" disabled><span aria-hidden="true">↑</span>小臂抬起</button>
+              <button data-move="stickDown" disabled><span aria-hidden="true">↓</span>小臂放下</button>
+              <button data-move="open" disabled><span aria-hidden="true">↔</span>张开铲斗</button>
+              <button data-move="close" disabled><span aria-hidden="true">→←</span>闭合铲斗</button>
+            </div>
+            <p>整体升降会同时驱动大臂和小臂</p>
+        </div>
+      </section>
+    </div>
+
+    <section class="readout" aria-labelledby="readout-title">
+      <header><h2 id="readout-title">六路实时给定</h2><code id="outgoing">STOP</code></header>
+      <div class="channels" id="channels">
+        <div><span>左履带</span><output>0</output></div><div><span>右履带</span><output>0</output></div>
+        <div><span>上车回转</span><output>0</output></div><div><span>大臂</span><output>0</output></div>
+        <div><span>小臂</span><output>0</output></div><div><span>铲斗</span><output>0</output></div>
+      </div>
+    </section>
+    <footer><span>按住动作，松手停机</span><span>115200 · 8N1 <span class="footer-divider">/</span> <span id="reply">等待串口回复</span></span></footer>
+  </main>
+</body>
+</html>
